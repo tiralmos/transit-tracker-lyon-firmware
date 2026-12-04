@@ -138,6 +138,15 @@ button:
     on_press:
       - lambda: |-
           id(tracker).reconnect("manual reconnect");
+  # Looks for a newer firmware release and installs it right away, even
+  # with Auto-Update off. The configurator's Displays page presses it.
+  - platform: template
+    id: install_latest_firmware_button
+    name: "Install Latest Firmware"
+    icon: "mdi:cloud-download"
+    entity_category: "config"
+    on_press:
+      - script.execute: install_latest_firmware
   - platform: template
     id: write_preferences
     on_press:
@@ -437,6 +446,25 @@ script:
           else:
             - logger.log: "New firmware available; starting update."
             - update.perform:
+  - id: install_latest_firmware
+    mode: single
+    then:
+      - logger.log: "Firmware update requested; checking for a new release."
+      - update.check: update_http_request
+      # The check runs in the background. With Auto-Update on, the update
+      # may already have started by the time it finds the release.
+      - wait_until:
+          condition:
+            update.is_available: update_http_request
+          timeout: 30s
+      - if:
+          condition:
+            update.is_available: update_http_request
+          then:
+            - logger.log: "New firmware found; starting update."
+            - update.perform: update_http_request
+          else:
+            - logger.log: "No firmware update to install (already up to date, or already installing)."
   - id: update_orientation
     then:
       - if:
