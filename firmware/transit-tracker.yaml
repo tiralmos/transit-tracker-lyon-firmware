@@ -657,5 +657,36 @@ web_server:
 transit_tracker:
   id: tracker
   time_id: sntp_time
+  # What the configurator can read and change over Wi-Fi
+  settings:
+    texts:
+      - base_url_config
+      - feed_code_config
+      - rows_config
+      - rows_config_2
+      - rows_config_3
+      - rows_config_4
+      - row_names_config
+      - row_names_config_2
+      - header_text_config
+      - abbreviations_config
+      - route_styles_config
+      - weather_location_config
+      - now_str_config
+      - min_long_str_config
+      - min_short_str_config
+      - hours_short_str_config
+    selects:
+      - time_display_config
+      - time_units_config
+      - brightness_config
+      - alerts_config
+      - logo_color_config
+      - weather_config
+    switches:
+      - scroll_names_config
+    buttons:
+      - write_preferences
+      - reload_tracker
 
 serial_rpc:
